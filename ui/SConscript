@@ -1,0 +1,20 @@
+from building import *
+import os
+
+cwd     = GetCurrentDir()
+rtos_root = os.path.dirname(os.path.dirname(cwd))  # 获取 AHT 目录的父目录
+
+# 添加 LVGL 头文件路径
+lvgl_path = os.path.join(rtos_root, 'AHT', 'packages', 'LVGL-v8.3.11', 'src')
+
+CPPPATH = [cwd, lvgl_path]
+src = Glob('*.c')
+
+src += Glob('components/*.c')
+src += Glob('screens/*.c')
+src += Glob('fonts/*.c')
+src += Glob('images/*.c')
+
+group = DefineGroup('UI', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('group')
